@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#efd7d9;
+      overflow-x:hidden;
+      color:#111;
+    }
+
+    /* 背景漸層光暈 */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at 20% 30%, rgba(255,130,130,.55), transparent 25%),
+      radial-gradient(circle at 70% 20%, rgba(255,170,120,.45), transparent 20%),
+      radial-gradient(circle at 40% 80%, rgba(115,205,255,.5), transparent 25%);
+      filter: blur(60px);
+      z-index:-1;
+    }
+
+    .container{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:60px;
+      gap:100px;
+    }
+
+    /* 左邊照片 */
+    .photo-card{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .photo-card img{
+      width:420px;
+      border-radius:28px;
+      box-shadow:
+      0 15px 35px rgba(0,0,0,.15);
+      transition:.4s;
+    }
+
+    .photo-card img:hover{
+      transform:translateY(-6px) scale(1.01);
+    }
+
+    /* 右邊文字 */
+    .content{
+      flex:1;
+      max-width:500px;
+    }
+
+    .tag{
+      font-size:14px;
+      letter-spacing:3px;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:68px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    .intro{
+      font-size:18px;
+      line-height:1.8;
+      color:#333;
+      margin-bottom:35px;
+    }
+
+    .btn-group{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .btn{
+      text-decoration:none;
+      color:#111;
+      border:1.5px solid #999;
+      padding:16px 24px;
+      border-radius:14px;
+      text-align:center;
+      font-weight:600;
+      background:rgba(255,255,255,.65);
+      backdrop-filter: blur(8px);
+      transition:.3s;
+    }
+
+    .btn:hover{
+      background:#111;
+      color:white;
+      transform:translateY(-3px);
+    }
+
+    footer{
+      margin-top:40px;
+      font-size:14px;
+      color:#444;
+      letter-spacing:1px;
+    }
+
+    /* 手機版 */
+    @media(max-width:900px){
+
+      .container{
+        flex-direction:column;
+        text-align:center;
+        gap:50px;
+        padding:40px 25px;
+      }
+
+      h1{
+        font-size:48px;
+      }
+
+      .photo-card img{
+        width:100%;
+        max-width:350px;
+      }
+
+      .content{
+        max-width:100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- 左側照片 -->
+    <div class="photo-card">
+      <img src="me.jpg" alt="我的照片">
+    </div>
+
+    <!-- 右側內容 -->
+    <div class="content">
+
+      <div class="tag">
+        PERSONAL WEBSITE
+      </div>
+
+      <h1>
+        Hi,<br>
+        I'm Your Name.
+      </h1>
+
+      <p class="intro">
+        歡迎來到我的個人網站。<br>
+        我喜歡設計、創作與分享生活。<br>
+        這裡放著我的作品與個人資訊。
+      </p>
+
+      <div class="btn-group">
+
+        <!-- 個人作品 PDF -->
+        <a class="btn" href="work.pdf" target="_blank">
+          VIEW MY WORK
+        </a>
+
+        <!-- Email -->
+        <a class="btn" href="mailto:yourmail@gmail.com">
+          CONTACT ME
+        </a>
+
+        <!-- IG -->
+        <a class="btn" href="#">
+          INSTAGRAM
+        </a>
+
+      </div>
+
+      <footer>
+        © 2026 Your Name
+      </footer>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
